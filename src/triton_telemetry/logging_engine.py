@@ -1,3 +1,4 @@
+import asyncio
 import gzip
 import json
 import logging
@@ -90,7 +91,17 @@ class TritonQueueHandler(logging.handlers.QueueHandler):
     """
 
     def prepare(self, record):
-        """Devuelve el registro tal como llego."""
+        """Devuelve el registro intacto y adjunta la task de asyncio actual.
+
+        En Python 3.11 LogRecord no trae taskName; se captura aca, en el hilo
+        que emite el log, para que el formatter del listener lo pueda leer.
+        """
+        if not hasattr(record, "taskName"):
+            try:
+                task = asyncio.current_task()
+            except RuntimeError:
+                task = None
+            record.taskName = task.get_name() if task is not None else None
         return record
 
 

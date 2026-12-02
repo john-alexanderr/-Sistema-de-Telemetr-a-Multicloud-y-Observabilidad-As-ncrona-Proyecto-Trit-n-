@@ -151,6 +151,13 @@ python src/app_operator.py AWS Azure GCP -c cluster-us-east-01 -t 3.0 [--chaos] 
 `nominal` muestra informacion, `debug` agrega trazas DEBUG y `emergency` muestra solo
 errores. Si se especifica `-q` o `-v`, esa opcion prevalece sobre el modo.
 
+### Contrato de salida
+
+- `0`: el ciclo terminó, incluso si hubo anomalías de proveedores; se consideran fallos manejados y quedan en el log.
+- `2`: la frontera CLI rechazó los argumentos (no se abre el event loop ni se toca la red).
+
+Los fallos operativos se reportan por el pipeline de logging, no cambiando el código de salida.
+
 ## Guía de pruebas (escenarios oficiales)
 
 ### Escenario A — Operación nominal
@@ -190,7 +197,7 @@ python scripts/forensic_validator.py   # inspecciona el log plano y los backups 
 
 ## Tests e integración continua
 
-Los tests son offline (no necesitan internet), salvo el de la CLI que valida el código de salida:
+Los tests son offline (no abren conexiones de red):
 
 | Archivo | Qué valida |
 |---|---|
@@ -198,6 +205,7 @@ Los tests son offline (no necesitan internet), salvo el de la CLI que valida el 
 | `tests/test_exceptions.py` | Herencia desde `Exception` (nunca `BaseException`) y `add_note` |
 | `tests/test_formatter.py` | Serialización recursiva del `ExceptionGroup`, notas, causa y metadatos ISO 8601 UTC |
 | `tests/test_core_offline.py` | Mapeo de errores de `httpx` y preservacion de fallos concurrentes con `MockTransport` |
+| `tests/test_pipeline.py` | El árbol de excepciones sobrevive la cola y `async_task` se registra desde el event loop |
 | `tests/test_cli_integration.py` | Aborto con código 2 ante argumentos inválidos y opciones de salida excluyentes |
 | `tests/test_hard_gates.py` | Prohíbe `return/break/continue` en `finally` y `except: pass` / `BaseException` |
 

@@ -62,6 +62,15 @@ async def query_provider_telemetry(provider: str, timeout: float, use_chaos: boo
                 c_err.add_note(f"Target_Endpoint: {url}")
                 raise c_err from err
 
+            if not isinstance(data, dict):
+                c_err = CorruptedPayloadError(
+                    f"El proveedor {provider} devolvio un payload JSON valido pero no es un objeto."
+                )
+                c_err.add_note(f"Provider_ID: {provider}")
+                c_err.add_note(f"Target_Endpoint: {url}")
+                c_err.add_note(f"Payload_Type: {type(data).__name__}")
+                raise c_err
+
             logger.info(
                 f"Telemetria recibida de {provider}",
                 extra={"provider": provider, "status_code": response.status_code},

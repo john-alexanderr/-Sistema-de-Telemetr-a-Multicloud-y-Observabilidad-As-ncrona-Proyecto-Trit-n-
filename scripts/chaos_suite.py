@@ -20,6 +20,10 @@ def ejecutar(nombre: str, comando: list, entorno: dict | None = None) -> bool:
 
 
 def main() -> int:
+    # Borra los logs previos: el validador forense no debe leer evidencia vieja.
+    for log in RAIZ.glob("triton_services.log*"):
+        log.unlink()
+
     escenarios = [
         (
             "Timeout forzado por latencia extrema (httpbin delay/3)",

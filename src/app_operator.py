@@ -20,7 +20,9 @@ from triton_telemetry import (
     setup_triton_logging,
 )
 
-logger = setup_triton_logging()
+# El pipeline se configura en async_main para que --help y los errores de
+# argparse no creen archivos ni arranquen hilos.
+logger = logging.getLogger("triton_monitor")
 
 
 def build_cli_parser() -> argparse.ArgumentParser:
@@ -102,6 +104,7 @@ async def async_main():
     """
     parser = build_cli_parser()
     args = parser.parse_args()
+    setup_triton_logging()
     configure_console_output(args)
 
     logger.info("=" * 64)
