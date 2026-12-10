@@ -265,4 +265,6 @@ explica cada concepto del TP con un personaje del reino.
 
 **👉 Abrir la historia:** <https://john-alexanderr.github.io/-Sistema-de-Telemetr-a-Multicloud-y-Observabilidad-As-ncrona-Proyecto-Trit-n-/docs/>
 
+**🎬 Ver los videos de la historia:** <https://drive.google.com/drive/u/3/folders/1gJB5S5nFyEGSqIWDxV9fd-0TZUmQhFbu>
+
 
