@@ -1,3 +1,13 @@
+<div align="center">
+
+<a href="https://drive.google.com/drive/u/3/folders/1XAb6mSiGctz31RcFDttcNFCq13LYk3LF" title="Abrir los videos de la defensa del Proyecto Tritón">
+  <img src="docs/assets/img/videos-defensa.svg" alt="▶ Videos de la defensa del Proyecto Tritón — abrir en Google Drive" width="900">
+</a>
+
+<sub>▶ Si el banner no carga, <a href="https://drive.google.com/drive/u/3/folders/1XAb6mSiGctz31RcFDttcNFCq13LYk3LF">abrí los videos de la defensa en Google Drive</a>.</sub>
+
+</div>
+
 # Proyecto Tritón — Sistema de Telemetría Multicloud y Observabilidad Asíncrona
 
 Trabajo práctico grupal. Monitor CLI (`TritonMonitor`) que consulta en paralelo las APIs de

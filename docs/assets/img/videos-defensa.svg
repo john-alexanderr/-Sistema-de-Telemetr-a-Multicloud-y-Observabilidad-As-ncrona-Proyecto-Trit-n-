@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="170" viewBox="0 0 900 170" role="img" aria-label="Videos de la defensa del Proyecto Triton">
+  <title>Videos de la defensa del Proyecto Triton</title>
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="0.45" stop-color="#12306b"/>
+      <stop offset="0.75" stop-color="#0e7490"/>
+      <stop offset="1" stop-color="#0b1220"/>
+      <animate attributeName="x1" values="0;1;0" dur="9s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="1;0;1" dur="9s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="brillo" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="resplandor" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="marco">
+      <rect width="900" height="170" rx="26"/>
+    </clipPath>
+  </defs>
+
+  <rect width="900" height="170" rx="26" fill="url(#fondo)" stroke="#38bdf8" stroke-width="2"/>
+
+  <g clip-path="url(#marco)">
+    <rect x="-280" y="-60" width="220" height="300" fill="url(#brillo)" transform="skewX(-18)">
+      <animate attributeName="x" values="-280;1000" dur="4.5s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <circle cx="112" cy="85" r="48" fill="url(#halo)">
+    <animate attributeName="r" values="46;60;46" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="112" cy="85" r="42" fill="#0284c7"/>
+  <circle cx="112" cy="85" r="42" fill="none" stroke="#67e8f9" stroke-width="3">
+    <animate attributeName="r" values="42;51;42" dur="2.6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;0.15;1" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
+  <path d="M100 66 L132 85 L100 104 Z" fill="#ffffff" filter="url(#resplandor)"/>
+
+  <text x="188" y="76" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="38" font-weight="800" fill="#ffffff" letter-spacing="1.2">VIDEOS DE LA DEFENSA</text>
+  <text x="190" y="112" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="500" fill="#bae6fd">Proyecto Tritón · Clic acá para ver los videos</text>
+
+  <g fill="none" stroke="#67e8f9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M806 85 L832 85 M820 71 L834 85 L820 99">
+      <animateTransform attributeName="transform" type="translate" values="0 0; 10 0; 0 0" dur="1.6s" repeatCount="indefinite"/>
+    </path>
+  </g>
+</svg>
